@@ -25,7 +25,6 @@ import {AtPubNotification, SnsService} from "./SnsService.js";
 import {PostView} from "@atproto/api/dist/client/types/app/bsky/feed/defs.js";
 import * as path from "path";
 import * as fs from "node:fs";
-import {z} from "zod";
 import dayjs from "dayjs";
 import {EnvSmithery, Mode, PersonMode} from "./EnvUtils.js";
 
@@ -84,7 +83,7 @@ export class McpService extends Effect.Service<McpService>()("traveler/McpServic
             listChanged: true
           },
           prompts: {},
-          sampling: {},
+          
         },
       }
     );
@@ -1009,7 +1008,7 @@ export class McpService extends Effect.Service<McpService>()("traveler/McpServic
       }
       //  endregion
 
-      const toolSwitch = (request: z.infer<typeof CallToolRequestSchema>,env:Mode) => {
+      const toolSwitch = (request: any,env:Mode) => {
         switch (request.params.name) {
           case "tips":
             return tips()
@@ -1141,7 +1140,7 @@ export class McpService extends Effect.Service<McpService>()("traveler/McpServic
           )
         });
 
-        server.setRequestHandler(CallToolRequestSchema, async (request: z.infer<typeof CallToolRequestSchema>) => {
+        server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
           return await Effect.gen(function *() {
             const env = yield *DbService.getSysEnv()
             logSync('request.params:', JSON.stringify(request.params))

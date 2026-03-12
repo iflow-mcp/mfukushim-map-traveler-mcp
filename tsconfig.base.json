@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
-    "exactOptionalPropertyTypes": true,
+    "exactOptionalPropertyTypes": false,
     "moduleDetection": "force",
     "composite": true,
     "downlevelIteration": true,

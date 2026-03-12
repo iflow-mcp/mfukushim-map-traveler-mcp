@@ -1,10 +1,10 @@
 {
-  "name": "@mfukushim/map-traveler-mcp",
+  "name": "@iflow-mcp/mfukushim-map-traveler-mcp",
   "version": "0.1.7",
   "type": "module",
   "mcpName": "io.github.mfukushim/map-traveler-mcp",
   "bin": {
-    "map-traveler-mcp": "build/esm/mapTraveler.js"
+    "iflow-mcp_mfukushim-map-traveler-mcp": "build/esm/mapTraveler.js"
   },
   "files": [
     "build/esm/",
@@ -66,8 +66,12 @@
     "express": "^5.1.0",
     "form-data": "^4.0.4",
     "geolib": "^3.3.4",
+    "graphql": "^16.13.1",
+    "graphql-ws": "^6.0.7",
     "jimp": "^1.6.0",
     "lru-cache": "^11.1.0",
+    "observable-fns": "^0.6.1",
+    "rxjs": "^7.8.2",
     "sharp": "^0.33.5",
     "ws": "^8.18.0",
     "zod": "^3.24.1"
